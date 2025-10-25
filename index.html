@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Sevgi Mesajı Üretici 💖</title>
+  <style>
+    body {
+      background-color: pink;
+      color: #fff;
+      font-family: "Comic Sans MS", cursive;
+      text-align: center;
+      margin-top: 100px;
+      overflow: hidden;
+    }
+    button {
+      background-color: #ff66b2;
+      border: none;
+      padding: 15px 30px;
+      font-size: 18px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #ff3385;
+    }
+    #message {
+      margin-top: 30px;
+      font-size: 24px;
+    }
+    .heart {
+      position: absolute;
+      color: #ff0066;
+      font-size: 24px;
+      animation: float 4s linear infinite;
+    }
+    @keyframes float {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-600px) scale(1.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>💌 Sevgilim için özel mesaj 💌</h1>
+  <button onclick="newMessage()">Mesaj Göster 💕</button>
+  <div id="message"></div>
+
+  <!-- Arka plan müziği -->
+  <audio id="music" src="https://cdn.pixabay.com/download/audio/2022/02/23/audio_5b3f4b3956.mp3?filename=romantic-piano-14164.mp3" autoplay loop></audio>
+
+  <script>
+    const messages = [
+      "Bugün de seni düşündüm 💖",
+      "Gülüşün en sevdiğim manzara 🌸",
+      "Seni kelimelerle anlatamam 💞",
+      "Kalbimde hep sen varsın 💘",
+      "Sen olunca her şey güzel 🌹",
+      "Dünyam sensiz eksik olurdu 💫"
+    ];
+
+    function newMessage() {
+      const randomIndex = Math.floor(Math.random() * messages.length);
+      document.getElementById("message").textContent = messages[randomIndex];
+      createHearts();
+    }
+
+    function createHearts() {
+      for (let i = 0; i < 10; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.textContent = "💖";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = window.innerHeight + "px";
+        heart.style.fontSize = 20 + Math.random() * 20 + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+      }
+    }
+  </script>
+</body>
+</html>
